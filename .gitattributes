@@ -1,0 +1,23 @@
+# Handle line endings automatically for text files
+# and force them to be LF (Unix-style) on check-in
+* text=auto eol=lf
+
+# Explicitly mark text files
+*.html text
+*.css  text
+*.js   text
+*.json text
+*.md   text
+
+# Declare files that are always binary
+# (Git usually catches these, but it doesn't hurt)
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.pdf  binary
+
+# Ensure SVG is treated as text (since it's XML)
+*.svg  text
