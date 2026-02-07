@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VortexPrinting - Contact Us</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/glow.js"></script>
+    <meta name="description" content="Contact VortexPrinting for custom 3D printing inquiries and support.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = { 
+          theme: { 
+            extend: { 
+              colors: {
+                vortex: {
+                  dark: "#000000",
+                  light: "#0a0a0a",
+                  accent: "#262626",
+                  hover: "#404040",
+                  glow: "#4ade80" // Green glow matching your hover state
+                }
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+                tech: ['Orbitron', 'sans-serif']
+              }
+            }
+          }
+        }
+    </script>
+</head>
+
+<body class="bg-black text-white relative min-h-screen">
+
+    <div class="vortex-bg-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="flex items-center justify-between p-6 bg-vortex-light/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
+        <div class="text-2xl font-tech text-white drop-shadow-md">CustomDesigns</div>
+        <div class="space-x-6">
+            <a href="../index.html" class="hover:text-green-400 transition-colors duration-300">Home</a>
+            <a href="#" class="hover:text-green-400 transition-colors duration-300">Products</a>
+            <a href="about.html" class="hover:text-green-400 transition-colors duration-300">About Us</a>
+            <a href="contact.html" class="text-green-400">Contact</a>
+        </div>
+    </nav>
+
+    <section class="relative z-10 py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="font-tech text-4xl md:text-5xl mb-4 tracking-tighter">GET IN <span class="text-green-400">TOUCH</span></h1>
+                <p class="text-gray-400">Have a custom 3D printing request? Send us a message below.</p>
+            </div>
+
+            <div class="bg-vortex-light/40 backdrop-blur-xl p-8 rounded-2xl border border-white/10 shadow-2xl">
+                <form action="https://formspree.io/f/mreagper" method="POST" class="space-y-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-tech mb-2 uppercase tracking-widest text-gray-400">Name</label>
+                            <input type="text" name="name" required
+                                class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-green-400 transition-colors text-white"
+                                placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-tech mb-2 uppercase tracking-widest text-gray-400">Email</label>
+                            <input type="email" name="email" required
+                                class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-green-400 transition-colors text-white"
+                                placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-tech mb-2 uppercase tracking-widest text-gray-400">Subject</label>
+                        <input type="text" name="subject" required
+                            class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-green-400 transition-colors text-white"
+                            placeholder="Custom 3D Printing Inquiry...">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-tech mb-2 uppercase tracking-widest text-gray-400">Message</label>
+                        <textarea name="message" rows="5" required
+                            class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-green-400 transition-colors text-white"
+                            placeholder="Tell us about your project..."></textarea>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-green-500 hover:bg-green-400 text-black font-tech font-bold py-4 rounded-lg transition-all transform hover:scale-[1.02] active:scale-95 shadow-[0_0_20px_rgba(74,222,128,0.3)]">
+                        SEND SIGNAL
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-gray-300">Direct transmission: 
+                    <a href="mailto:mohandivit@gmail.com" class="text-green-400 hover:underline ml-1">mohandivit@gmail.com</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -19,14 +19,14 @@
                 left: 0; 
                 width: 100%; 
                 height: 100%;
-                /* Smaller radius for buttons, larger for cards */
+                /* Radius set to 80px as requested */
                 background: radial-gradient(
-                    150px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-                    rgba(56, 189, 248, 0.25), 
-                    transparent 60%
+                    80px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                    rgba(16, 185, 129, 0.15), 
+                    transparent 80%
                 );
                 opacity: 0; 
-                transition: opacity 0.3s ease; 
+                transition: opacity 0.4s ease; 
                 pointer-events: none; 
                 z-index: 2;
             }
@@ -35,14 +35,14 @@
                 opacity: 1; 
             }
 
-            /* Global Cursor Glow */
+            /* Global Cursor Glow - Scaled down for 80px preference */
             #cursor-glow {
                 position: fixed;
                 top: 0;
                 left: 0;
-                width: 500px;
-                height: 500px;
-                background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+                width: 250px; /* Smaller overall footprint */
+                height: 250px;
+                background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 60%);
                 border-radius: 50%;
                 pointer-events: none;
                 z-index: 9999;
@@ -57,7 +57,6 @@
         document.body.appendChild(cursorGlow);
 
         window.addEventListener('mousemove', (e) => {
-            // Updated to include nav-link-glow
             const targets = document.querySelectorAll('.glow-card, .card-hover, .nav-link-glow');
             targets.forEach(el => {
                 const rect = el.getBoundingClientRect();
@@ -65,8 +64,10 @@
                 el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
             });
 
-            cursorGlow.style.left = `${e.clientX}px`;
-            cursorGlow.style.top = `${e.clientY}px`;
+            window.requestAnimationFrame(() => {
+                cursorGlow.style.left = `${e.clientX}px`;
+                cursorGlow.style.top = `${e.clientY}px`;
+            });
         });
     };
 

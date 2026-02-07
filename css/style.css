@@ -9,7 +9,7 @@
     height: 100%;
     overflow: hidden; /* Cuts off blobs if they go off screen */
     z-index: -1;      /* Puts it behind your text */
-    background-color: #052e16; /* Base Color: Vortex Darkest Green */
+    background-color: #000000; /* Base Color: Vortex Darkest Green */
 }
 
 /* 2. The Blobs: General styling for the floating lights */
@@ -27,7 +27,7 @@
 .blob-1 {
     width: 500px;
     height: 500px;
-    background: #1a6137; /* Vortex Medium Green */
+    background: #0a0a0a; /* Vortex Medium Green */
     top: -100px;
     left: -100px;
     animation-duration: 14s; /* Different speeds make it look random */
@@ -37,7 +37,7 @@
 .blob-2 {
     width: 400px;
     height: 400px;
-    background: #1b5a35; /* Vortex Accent */
+    background: #262626; /* Vortex Accent */
     bottom: -50px;
     right: -50px;
     animation-duration: 18s;
@@ -48,7 +48,7 @@
 .blob-3 {
     width: 300px;
     height: 300px;
-    background: #184129; /* Vortex Hover Color */
+    background: #404040; /* Vortex Hover Color */
     top: 40%;
     left: 40%;
     animation-duration: 12s;
