@@ -3,64 +3,86 @@
     <head>
         <title>VortexPrinting</title>
         <meta charset="UTF-8">
+        
+        <link rel="stylesheet" href="css/style.css">
+
+        <script src="js/glow.js"></script>
         <meta name="description" content="This website belongs to the buisness named VortexPrinting. We at VortexPrinting model and print interesting fidgets, gaming mice, and more!">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>
-tailwind.config = { 
-  theme: { 
-    extend: { 
-      colors: {
-        vortex: {
-          dark: "#1a6137",
-          light: "#052e16",
-          accent: "#1b5a35",
-          hover: "#184129"
-        }
-      },
-      fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        tech: ['Orbitron', 'sans-serif']
-      },
-      backgroundImage: {
-        vortex: "radial-gradient(circle at center, #1a6137, #0f3a20, #052e16)"
-      }
-    }
-  }
-}
-</script>
+        <script>
+            tailwind.config = { 
+              theme: { 
+                extend: { 
+                  colors: {
+                    vortex: {
+                      dark: "#1a6137",
+                      light: "#052e16",
+                      accent: "#1b5a35",
+                      hover: "#184129"
+                    }
+                  },
+                  fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    tech: ['Orbitron', 'sans-serif']
+                  }
+                }
+              }
+            }
+        </script>
     </head>
-    <body class="bg-vortex text-white"> 
-        <nav class="flex items-center justify-between p-6 bg-vortex-light">
-            <div class="text-2xl font-tech">VortexPrinting</div>
+    
+    <body class="bg-transparent text-white relative">
+
+        <div class="vortex-bg-container">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <nav class="flex items-center justify-between p-6 bg-vortex-light/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
+            <div class="text-2xl font-tech text-white drop-shadow-md">VortexPrinting</div>
             <div class="space-x-6">
-                <a href="#" class="hover:text-vortex-hover transition-colors duration-300">Home</a>
-                <a href="#" class="hover:text-vortex-hover transition-colors duration-300">Products</a>
-                <a href="#" class="hover:text-vortex-hover transition-colors duration-300">About Us</a>
-                <a href="#" class="hover:text-vortex-hover transition-colors duration-300">Contact</a>
+                <a href="#" class="hover:text-green-400 transition-colors duration-300">Home</a>
+                <a href="#" class="hover:text-green-400 transition-colors duration-300">Products</a>
+                <a href="#" class="hover:text-green-400 transition-colors duration-300">About Us</a>
+                <a href="#" class="hover:text-green-400 transition-colors duration-300">Contact</a>
             </div>
         </nav>
 
-        <header class="text-center py-20 bg-vortex">
-            <h1 class="text-5xl font-tech mb-4">Welcome to VortexPrinting</h1>
-            <p class="text-xl text-gray-300">Your destination for custom 3D printed fidgets, gaming mice, and more!</p>
+        <header class="text-center py-20 relative z-10">
+            <h1 class="text-5xl font-tech mb-4 drop-shadow-xl">Welcome to VortexPrinting</h1>
+            <p class="text-xl text-gray-200 drop-shadow-md max-w-2xl mx-auto">Your destination for custom 3D printed fidgets, gaming mice, and more!</p>
         </header>
 
-        <section class="py-16 px-6">
-            <h2 class="text-3xl font-tech mb-8 text-center">Our Products</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Product Card -->
-                <div class="bg-vortex-light rounded-lg shadow-lg p-6">
-                    <img src="https://placehold.co/600x400/1A6137/white/svg?text=Fidget" alt="Product Image" class="w-full h-auto mb-4 rounded">
-                    <h3 class="text-xl font-semibold mb-2">Custom Fidget </h3>
-                    <p class="text-gray-300 mb-4">A unique fidget  designed to keep you focused (not) and entertained.</p>
-                    <button class="bg-vortex-accent hover:bg-vortex-hover text-white font-bold py-2 px-4 rounded transition-colors duration-300">Buy Now</button>
+        <section class="py-16 px-6 relative z-10">
+            <h2 class="text-3xl font-tech mb-8 text-center drop-shadow-lg">Our Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <div class="bg-vortex-light/60 backdrop-blur-lg rounded-xl shadow-2xl p-6 border border-white/10 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/1A6137/white/svg?text=Fidget" alt="Product Image" class="w-full h-auto mb-4 rounded shadow-lg">
+                    <h3 class="text-xl font-semibold mb-2">Custom Fidget</h3>
+                    <p class="text-gray-300 mb-4">A unique fidget designed to keep you focused and entertained.</p>
+                    <button class="bg-vortex-accent hover:bg-vortex-hover text-white font-bold py-2 px-4 rounded w-full transition-colors duration-300 shadow-lg">Buy Now</button>
                 </div>
-                <!-- Product Card -->
-                <div class="bg-vortex-light rounded-lg shadow-lg p-6">
-                    <img src="https://placehold.co/600x400/1A6137/white/svg?text=Gaming+Mouse" alt="Product Image" class="w-full h-auto mb-4 rounded">
+
+                <div class="bg-vortex-light/60 backdrop-blur-lg rounded-xl shadow-2xl p-6 border border-white/10 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/1A6137/white/svg?text=Gaming+Mouse" alt="Product Image" class="w-full h-auto mb-4 rounded shadow-lg">
                     <h3 class="text-xl font-semibold mb-2">Gaming Mouse</h3>
+                    <p class="text-gray-300 mb-4">Ergonomic design with precision tracking for the ultimate gaming edge.</p>
+                    <button class="bg-vortex-accent hover:bg-vortex-hover text-white font-bold py-2 px-4 rounded w-full transition-colors duration-300 shadow-lg">Buy Now</button>
+                </div>
+
+                 <div class="bg-vortex-light/60 backdrop-blur-lg rounded-xl shadow-2xl p-6 border border-white/10 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/1A6137/white/svg?text=Accessories" alt="Product Image" class="w-full h-auto mb-4 rounded shadow-lg">
+                    <h3 class="text-xl font-semibold mb-2">Accessories</h3>
+                    <p class="text-gray-300 mb-4">Spare parts, cables, and custom faceplates for your gear.</p>
+                    <button class="bg-vortex-accent hover:bg-vortex-hover text-white font-bold py-2 px-4 rounded w-full transition-colors duration-300 shadow-lg">Buy Now</button>
+                </div>
+
+            </div>
+        </section>
 
     </body>
 </html>

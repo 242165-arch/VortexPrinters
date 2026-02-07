@@ -1,0 +1,72 @@
+/* css/style.css */
+
+/* 1. The Container: Sits behind everything */
+.vortex-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Cuts off blobs if they go off screen */
+    z-index: -1;      /* Puts it behind your text */
+    background-color: #052e16; /* Base Color: Vortex Darkest Green */
+}
+
+/* 2. The Blobs: General styling for the floating lights */
+.blob {
+    position: absolute;
+    border-radius: 50%; /* Makes them circles */
+    filter: blur(80px); /* THE KEY: High blur makes them look like glowing light */
+    opacity: 0.7;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+/* 3. Specific Blobs: Size, Color, and Starting Position */
+
+/* Blob 1: Large, top left */
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: #1a6137; /* Vortex Medium Green */
+    top: -100px;
+    left: -100px;
+    animation-duration: 14s; /* Different speeds make it look random */
+}
+
+/* Blob 2: Medium, bottom right */
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: #1b5a35; /* Vortex Accent */
+    bottom: -50px;
+    right: -50px;
+    animation-duration: 18s;
+    animation-delay: -2s;
+}
+
+/* Blob 3: Small, moving across middle */
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: #184129; /* Vortex Hover Color */
+    top: 40%;
+    left: 40%;
+    animation-duration: 12s;
+    animation-delay: -5s;
+}
+
+/* 4. The Animation: Tells them where to move */
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(20px, -20px) scale(1.05);
+    }
+}
