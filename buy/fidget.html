@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>VortexPrinting - Fidget Collection</title>
+        <meta charset="UTF-8">
+        
+        <link rel="stylesheet" href="../css/style.css">
+
+        <script src="../js/glow.js"></script>
+        <meta name="description" content="Explore our collection of custom 3D printed fidgets at VortexPrinting. From spinners to cubes, we have a variety of unique designs to keep your hands busy and your mind focused.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script>
+            tailwind.config = { 
+              theme: { 
+                extend: { 
+                  colors: {
+                    vortex: {
+                      dark: "#1a6137",
+                      light: "#052e16",
+                      accent: "#1b5a35",
+                      hover: "#184129"
+                    }
+                  },
+                  fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    tech: ['Orbitron', 'sans-serif']
+                  }
+                }
+              }
+            }
+        </script>
+    </head>
+    
+    <body class="bg-transparent text-white relative">
+
+        <div class="vortex-bg-container">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <nav class="flex items-center justify-between p-6 bg-vortex-light/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
+            <div class="text-2xl font-tech text-white drop-shadow-md">VortexPrinting</div>
+            <div class="space-x-6">
+                <a href="../index.html" class="hover:text-green-400 transition-colors duration-300">Home</a>
+                <a href="#" class="hover:text-green-400 transition-colors duration-300">Products</a>
+                <a href="../about.html" class="hover:text-green-400 transition-colors duration-300">About Us</a>
+                <a href="#" class="hover:text-green-400 transition-colors duration-300">Contact</a>
+            </div>
