@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>CustomDesigns - Fidget Collection</title>
+        <title>CustomDesigns</title>
         <meta charset="UTF-8">
-        
-        <link rel="stylesheet" href="../css/style.css">
-
+        <script src="js/headglow.js"></script>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="icon" type="image/png" href="img/logo.png">
         <script src="../js/glow.js"></script>
-        <meta name="description" content="Explore our collection of custom 3D printed fidgets at VortexPrinting. From spinners to cubes, we have a variety of unique designs to keep your hands busy and your mind focused.">
+        <script src="../js/headglow.js"></script>
+        <meta name="description" content="This website belongs to the buisness named CustomDesigns. We at CustomDesigns model and print interesting fidgets, gaming mice, and more!">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -19,7 +20,7 @@
                     vortex: {
                       dark: "#000000",
                       light: "#0a0a0a",
-                      accent: "#262626",
+                      accent: "#262626", <!-- norml-->
                       hover: "#404040"
                     }
                   },
@@ -33,19 +34,105 @@
         </script>
     </head>
     
-    <body class="bg-transparent text-white relative">
+        <style>
+            /* Simple glow effect for the background blobs */
+            .vortex-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+            .blob { position: absolute; filter: blur(80px); opacity: 0.4; }
+            .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #4ade80; animation: move 20s infinite alternate; }
+            .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #3b82f6; animation: move 15s infinite alternate-reverse; }
+            @keyframes move { from { transform: translate(0,0); } to { transform: translate(50px, 50px); } }
+        </style>
+    </head>
+    
+    <body class="bg-vortex-dark text-white relative min-h-screen flex flex-col">
 
         <div class="vortex-bg-container">
             <div class="blob blob-1"></div>
             <div class="blob blob-2"></div>
-            <div class="blob blob-3"></div>
         </div>
 
         <nav class="flex items-center justify-between p-6 bg-vortex-light/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
             <div class="text-2xl font-tech text-white drop-shadow-md">CustomDesigns</div>
-            <div class="space-x-6">
-                <a href="../index.html" class="hover:text-green-400 transition-colors duration-300">Home</a>
-                <a href="#" class="hover:text-green-400 transition-colors duration-300">Products</a>
-                <a href="../about.html" class="hover:text-green-400 transition-colors duration-300">About Us</a>
-                <a href="#" class="hover:text-green-400 transition-colors duration-300">Contact</a>
+            <div class="space-x-6 hidden md:block">
+                <a href="../index.html" class="hover:text-vortex-neon transition-colors duration-300">Home</a>
+                <a href="#" class="hover:text-vortex-neon transition-colors duration-300">Products</a>
+                <a href="../about.html" class="hover:text-vortex-neon transition-colors duration-300">About Us</a>
+                <a href="#" class="text-vortex-neon transition-colors duration-300">Custom Order</a>
             </div>
+            <div class="md:hidden text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+
+        <main class="flex-grow container mx-auto px-4 py-12 flex items-center justify-center">
+            <div class="w-full max-w-2xl bg-vortex-light/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+                
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-vortex-neon to-transparent opacity-70"></div>
+
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-tech font-bold mb-2 text-white">Design Your Fidget</h1>
+                    <p class="text-gray-400">Tell us what you need. We'll print it to perfection.</p>
+                </div>
+
+                <form action="https://formspree.io/f/xreabeep" method="POST" class="space-y-6">
+                    
+                    <input type="hidden" name="_subject" value="New Custom Fidget Order!" />
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-tech text-gray-300">Your Name</label>
+                            <input type="text" id="name" name="name" required 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="John Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-tech text-gray-300">Email Address</label>
+                            <input type="email" id="email" name="_replyto" required 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="type" class="block text-sm font-tech text-gray-300">Fidget Type</label>
+                            <select id="type" name="fidget_type" class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300 appearance-none">
+                                <option value="spinner">Spinner</option>
+                                <option value="infinity_cube">Infinity Cube</option>
+                                <option value="haptic_coin">Haptic Coin</option>
+                                <option value="gear_bearing">Gear Bearing</option>
+                                <option value="custom_model">Completely Custom</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="color" class="block text-sm font-tech text-gray-300">Filament Color/Style</label>
+                            <input type="text" id="color" name="color_preference" 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="e.g. Matte Black, Glow in Dark, Rainbow">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="engraving" class="block text-sm font-tech text-gray-300">Engraving Text (Optional)</label>
+                        <input type="text" id="engraving" name="engraving_text" 
+                            class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="Max 10 characters">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="message" class="block text-sm font-tech text-gray-300">Additional Instructions</label>
+                        <textarea id="message" name="message" rows="4" 
+                            class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="Describe size requirements, specific customization, or model links..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-black font-tech font-bold py-4 rounded-lg shadow-[0_0_15px_rgba(74,222,128,0.5)] hover:shadow-[0_0_25px_rgba(74,222,128,0.7)] transition-all duration-300 transform hover:-translate-y-1">
+                        SUBMIT ORDER REQUEST
+                    </button>
+                    
+                    <p class="text-xs text-center text-gray-500 mt-4">We will contact you within 24 hours with a quote.</p>
+                </form>
+            </div>
+        </main>
+
+        <footer class="p-6 border-t border-white/10 text-center text-gray-500 text-sm">
+            &copy; 2023 CustomDesigns. All rights reserved.
+        </footer>
+
+    </body>
+</html>
