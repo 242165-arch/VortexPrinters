@@ -1,7 +1,7 @@
 # Handle line endings automatically for text files
 # and force them to be LF (Unix-style) on check-in
 * text=auto eol=lf
-
+*.png linguist-language=HTML
 # Explicitly mark text files
 *.html text
 *.css  text
