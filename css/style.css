@@ -9,7 +9,7 @@
     height: 100%;
     overflow: hidden; /* Cuts off blobs if they go off screen */
     z-index: -1;      /* Puts it behind your text */
-    background-color: #000000; /* Base Color: Vortex Darkest Green */
+    background-color: #091e08; /* Base Color: Vortex Darkest Green */
 }
 
 /* 2. The Blobs: General styling for the floating lights */
