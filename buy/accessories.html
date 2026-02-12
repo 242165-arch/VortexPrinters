@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            CustomDesigns | Accessories
+        </title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="icon" type="image/png" href="img/logo.png">
+        <script src="../js/glow.js"></script>
+        <script src="../js/headglow.js"></script>
+        <meta name="description" content="This website belongs to the buisness named CustomDesigns. We at CustomDesigns model and print interesting fidgets, gaming mice, and more!">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/fontawesome.css">
+        <script>
+        tailwind.config = { 
+              theme: { 
+                extend: { 
+                  colors: {
+                    vortex: {
+                      dark: "#000000",
+                      light: "#0a0a0a",
+                      accent: "#262626", 
+                      hover: "#404040"
+                    }
+                  },
+                  fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    tech: ['Orbitron', 'sans-serif']
+                  }
+                }
+              }
+            }
+        </script>
+        <style>
+            .vortex-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        </style>
+    </head>
+    
+    <body class="bg-vortex-dark text-white relative min-h-screen flex flex-col">
+
+        <div class="vortex-bg-container">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="blob blob-4"></div>
+            <div class="blob blob-5"></div>
+        </div>
+
+        <nav class="flex items-center justify-between p-6 bg-vortex-light/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
+            <div class="text-2xl font-tech text-white drop-shadow-md">CustomDesigns</div>
+            <div class="space-x-6 hidden md:block">
+                <a href="../index.html" class="hover:text-vortex-neon transition-colors duration-300">Home</a>
+                <a href="../products.html" class="hover:text-vortex-neon transition-colors duration-300">Products</a>
+                <a href="../about.html" class="hover:text-vortex-neon transition-colors duration-300">About Us</a>
+                <a href="#" class="text-vortex-neon transition-colors duration-300">Contact Us</a>
+            </div>
+            <div class="md:hidden text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+
+        <main class="flex-grow container mx-auto px-4 py-12 flex items-center justify-center">
+            <div class="w-full max-w-2xl bg-vortex-light/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+                
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-400 to-transparent opacity-70"></div>
+
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-tech font-bold mb-2 text-white">Custom Accessories</h1>
+                    <p class="text-gray-400">Upgrade your setup with precision 3D printed gear.</p>
+                </div>
+
+                <form action="https://formspree.io/f/xwvnpvok" method="POST" class="space-y-6">
+                    
+                    <input type="hidden" name="_subject" value="New Custom Accessory Order!" />
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-tech text-gray-300">Your Name</label>
+                            <input type="text" id="name" name="name" required 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="John Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-tech text-gray-300">Email Address</label>
+                            <input type="email" id="email" name="_replyto" required 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="category" class="block text-sm font-tech text-gray-300">Accessory Category</label>
+                            <select id="category" name="category" class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300 appearance-none">
+                                <option value="mouse_shell">Gaming Mouse Shell</option>
+                                <option value="keycaps">Custom Keycaps</option>
+                                <option value="headphone_stand">Headphone Stand</option>
+                                <option value="desk_organizer">Desk Organizer</option>
+                                <option value="other">Other Tech Gear</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="finish" class="block text-sm font-tech text-gray-300">Material Finish</label>
+                            <input type="text" id="finish" name="finish" 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="e.g. Matte, Silk, Glow">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="message" class="block text-sm font-tech text-gray-300">Request Details</label>
+                        <textarea id="message" name="message" rows="4" 
+                            class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="Specify model versions, dimensions, or link to STL files..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-black font-tech font-bold py-4 rounded-lg shadow-[0_0_15px_rgba(74,222,128,0.5)] hover:shadow-[0_0_25px_rgba(74,222,128,0.7)] transition-all duration-300 transform hover:-translate-y-1">
+                        SUBMIT QUOTE REQUEST
+                    </button>
+                    
+                    <p class="text-xs text-center text-gray-500 mt-4">We will contact you within 24 hours with a quote.</p>
+                </form>
+            </div>
+        </main>
+
+        <footer class="p-6 border-t border-white/10 text-center text-gray-500 text-sm">
+            &copy; 2026 CustomDesigns. All rights reserved.
+        </footer>
+
+    </body>
+</html>
