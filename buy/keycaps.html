@@ -33,6 +33,10 @@
         </script>
         <style>
             .vortex-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+            .blob { position: absolute; filter: blur(80px); opacity: 0.4; }
+            .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #4ade80; animation: move 20s infinite alternate; }
+            .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #3b82f6; animation: move 15s infinite alternate-reverse; }
+            @keyframes move { from { transform: translate(0,0); } to { transform: translate(50px, 50px); } }
         </style>
     </head>
     
@@ -64,54 +68,50 @@
                 
                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-400 to-transparent opacity-70"></div>
 
-                <div class="mb-8 relative">
-                    <h1 class="text-4xl md:text-5xl font-tech font-bold text-white uppercase tracking-wider">Custom Keycaps</h1>
-                    <div class="h-0.5 w-32 bg-gradient-to-r from-green-400 to-transparent mt-4"></div>
-                    <p class="text-gray-400 mt-4 text-sm">⌨️ Precision-engineered, artisan-crafted key experiences</p>
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-tech font-bold mb-2 text-white">Custom Keycaps</h1>
+                    <p class="text-gray-400">Level up your keyboard with unique, 3D printed keycaps.</p>
                 </div>
 
                 <form action="https://google.com" method="POST" class="space-y-6">
                     
-                    <input type="hidden" name="_subject" value="New Keycap Set Order!" />
-
-                    <!-- Contact Section - Stacked Layout -->
-                    <div class="border-l-4 border-green-400 pl-6 py-4 bg-vortex-accent/30">
-                        <h3 class="text-sm font-tech text-green-400 uppercase mb-4">Contact Information</h3>
-                        <div class="space-y-4">
-                            <input type="text" name="name" required 
-                                class="w-full bg-vortex-accent border border-white/10 rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="Full Name">
-                            <input type="email" name="_replyto" required 
-                                class="w-full bg-vortex-accent border border-white/10 rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="Email Address">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-tech text-gray-300">Your Name</label>
+                            <input type="text" id="name" name="name" required 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="John Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-tech text-gray-300">Email Address</label>
+                            <input type="email" id="email" name="email" required 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="john@example.com">
                         </div>
                     </div>
 
-                    <!-- Keycap Specs Section -->
-                    <div class="border-l-4 border-emerald-500 pl-6 py-4 bg-vortex-accent/30">
-                        <h3 class="text-sm font-tech text-emerald-400 uppercase mb-4">Keycap Specifications</h3>
-                        <div class="space-y-4">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <select name="switch_type" class="w-full bg-vortex-accent border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all appearance-none">
-                                    <option value="mx">Cherry MX / Clones</option>
-                                    <option value="kailh_choc">Kailh Choc</option>
-                                    <option value="topre">Topre</option>
-                                </select>
-                                <input type="text" name="keycap_profile" 
-                                    class="w-full bg-vortex-accent border border-white/10 rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all" placeholder="Profile: OEM, Cherry, SA...">
-                            </div>
-                            <input type="text" name="finish" 
-                                class="w-full bg-vortex-accent border border-white/10 rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all" placeholder="Color/Finish: Matte, Metallic, Transparent...">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="switch" class="block text-sm font-tech text-gray-300">Switch Type</label>
+                            <select id="switch" name="switch_type" class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300 appearance-none">
+                                <option value="mx">Cherry MX / Clone</option>
+                                <option value="kailh_choc">Kailh Choc</option>
+                                <option value="topre">Topre</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="profile" class="block text-sm font-tech text-gray-300">Keycap Profile</label>
+                            <input type="text" id="profile" name="keycap_profile" 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="e.g. OEM, Cherry, Artisan">
                         </div>
                     </div>
 
-                    <!-- Design Details Section -->
-                    <div class="border-l-4 border-green-500 pl-6 py-4 bg-vortex-accent/30">
-                        <h3 class="text-sm font-tech text-green-500 uppercase mb-4">Design & Legend</h3>
-                        <textarea name="message" rows="4"
-                            class="w-full bg-vortex-accent border border-white/10 rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all" placeholder="Legend text, layout type, special requests, or file links..."></textarea>
+                    <div class="space-y-2">
+                        <label for="message" class="block text-sm font-tech text-gray-300">Design Details</label>
+                        <textarea id="message" name="message" rows="4" 
+                            class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-400 focus:ring-1 focus:ring-green-400 transition-all duration-300" placeholder="Describe your design or legend..."></textarea>
                     </div>
 
-                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-black font-tech font-bold py-4 rounded-lg shadow-[0_0_15px_rgba(74,222,128,0.5)] hover:shadow-[0_0_25px_rgba(74,222,128,0.7)] transition-all duration-300 transform hover:-translate-y-1 uppercase tracking-wider">
-                        ⌨️ Request Quote
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-black font-tech font-bold py-4 rounded-lg shadow-[0_0_15px_rgba(74,222,128,0.5)] hover:shadow-[0_0_25px_rgba(74,222,128,0.7)] transition-all duration-300 transform hover:-translate-y-1">
+                        Request Quote
                     </button>
                 </form>
             </div>
