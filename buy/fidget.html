@@ -33,7 +33,15 @@
         </script>
     </head>
     
-    <head>
+        <style>
+            /* Simple glow effect for the background blobs */
+            .vortex-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+            .blob { position: absolute; filter: blur(80px); opacity: 0.4; }
+            .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #4ade80; animation: move 20s infinite alternate; }
+            .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #3b82f6; animation: move 15s infinite alternate-reverse; }
+            @keyframes move { from { transform: translate(0,0); } to { transform: translate(50px, 50px); } }
+        </style>
+    </head>
     
     <body class="bg-vortex-dark text-white relative min-h-screen flex flex-col">
 
@@ -63,60 +71,63 @@
                 
                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-vortex-neon to-transparent opacity-70"></div>
 
-                <div class="text-center mb-12">
-                    <h1 class="text-5xl md:text-6xl font-tech font-bold mb-4 text-white drop-shadow-lg">Design Your Fidget</h1>
-                    <p class="text-green-400 text-lg font-semibold">Make something that makes you smile!</p>
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-tech font-bold mb-2 text-white">Design Your Fidget</h1>
+                    <p class="text-gray-400">Tell us what you need. We'll print it to perfection.</p>
                 </div>
 
-                <form action="https://formspree.io/f/xreabeep" method="POST" class="space-y-8">
+                <form action="https://formspree.io/f/xreabeep" method="POST" class="space-y-6">
                     
                     <input type="hidden" name="_subject" value="New Custom Fidget Order!" />
 
-                    <!-- Contact Info - Playful cards -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-gradient-to-br from-green-500/10 to-emerald-600/10 border-2 border-green-400/30 rounded-full p-6 hover:border-green-400/60 transition-all">
-                            <label for="name" class="block text-xs font-tech text-green-300 mb-3 uppercase">✨ Your Name</label>
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-tech text-gray-300">Your Name</label>
                             <input type="text" id="name" name="name" required 
-                                class="w-full bg-vortex-accent/30 border-2 border-green-400/20 rounded-full px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/30 transition-all duration-300 text-center" placeholder="Your awesome name">
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="John Doe">
                         </div>
-                        <div class="bg-gradient-to-br from-green-500/10 to-emerald-600/10 border-2 border-green-400/30 rounded-full p-6 hover:border-green-400/60 transition-all">
-                            <label for="email" class="block text-xs font-tech text-green-300 mb-3 uppercase">📧 Email</label>
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-tech text-gray-300">Email Address</label>
                             <input type="email" id="email" name="_replyto" required 
-                                class="w-full bg-vortex-accent/30 border-2 border-green-400/20 rounded-full px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/30 transition-all duration-300 text-center" placeholder="your@email.com">
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="john@example.com">
                         </div>
                     </div>
 
-                    <!-- Fidget Type - Fun selection -->
-                    <div class="bg-gradient-to-r from-green-500/20 to-emerald-600/20 border-2 border-green-400/30 rounded-3xl p-8 hover:border-green-400/60 transition-all">
-                        <label for="type" class="block text-sm font-tech text-green-300 mb-4 uppercase">🔄 What's your fidget style?</label>
-                        <select id="type" name="fidget_type" class="w-full bg-vortex-accent/40 border-2 border-green-400/30 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/30 transition-all appearance-none text-center font-semibold">
-                            <option value="spinner">⚡ Spinner</option>
-                            <option value="infinity_cube">∞ Infinity Cube</option>
-                            <option value="haptic_coin">🪙 Haptic Coin</option>
-                            <option value="gear_bearing">⚙️ Gear Bearing</option>
-                            <option value="custom_model">🎨 Completely Custom</option>
-                        </select>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="type" class="block text-sm font-tech text-gray-300">Fidget Type</label>
+                            <select id="type" name="fidget_type" class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300 appearance-none">
+                                <option value="spinner">Spinner</option>
+                                <option value="infinity_cube">Infinity Cube</option>
+                                <option value="haptic_coin">Haptic Coin</option>
+                                <option value="gear_bearing">Gear Bearing</option>
+                                <option value="custom_model">Completely Custom</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="color" class="block text-sm font-tech text-gray-300">Filament Color/Style</label>
+                            <input type="text" id="color" name="color_preference" 
+                                class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="e.g. Matte Black, Glow in Dark, Rainbow">
+                        </div>
                     </div>
 
-                    <!-- Engraving -->
-                    <div class="bg-gradient-to-br from-emerald-500/10 to-green-600/10 border-2 border-green-400/30 rounded-2xl p-6 hover:border-green-400/60 transition-all">
-                        <label for="engraving" class="block text-xs font-tech text-green-300 mb-3 uppercase">✏️ Engraving (Optional)</label>
+                    <div class="space-y-2">
+                        <label for="engraving" class="block text-sm font-tech text-gray-300">Engraving Text (Optional)</label>
                         <input type="text" id="engraving" name="engraving_text" 
-                            class="w-full bg-vortex-accent/30 border-2 border-green-400/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/30 transition-all text-center" placeholder="Up to 10 chars">
+                            class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="Max 10 characters">
                     </div>
 
-                    <!-- Message - Large playful textarea -->
-                    <div class="bg-gradient-to-r from-green-500/20 to-emerald-600/20 border-2 border-green-400/30 rounded-3xl p-8">
-                        <label for="message" class="block text-sm font-tech text-green-300 mb-4 uppercase">💬 Tell us more!</label>
-                        <textarea id="message" name="message" rows="5" 
-                            class="w-full bg-vortex-accent/40 border-2 border-green-400/30 rounded-2xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-green-400 focus:ring-2 focus:ring-green-400/30 transition-all" placeholder="Size ideas, special requests, sketches linked..."></textarea>
+                    <div class="space-y-2">
+                        <label for="message" class="block text-sm font-tech text-gray-300">Additional Instructions</label>
+                        <textarea id="message" name="message" rows="4" 
+                            class="w-full bg-vortex-accent border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-vortex-neon focus:ring-1 focus:ring-vortex-neon transition-all duration-300" placeholder="Describe size requirements, specific customization, or model links..."></textarea>
                     </div>
 
-                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-black font-tech font-bold py-5 px-8 rounded-full text-lg shadow-[0_0_25px_rgba(74,222,128,0.6)] hover:shadow-[0_0_40px_rgba(74,222,128,0.9)] transition-all duration-300 transform hover:scale-105 active:scale-95">
-                        🚀 CREATE MY FIDGET! 🚀
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-black font-tech font-bold py-4 rounded-lg shadow-[0_0_15px_rgba(74,222,128,0.5)] hover:shadow-[0_0_25px_rgba(74,222,128,0.7)] transition-all duration-300 transform hover:-translate-y-1">
+                        SUBMIT ORDER REQUEST
                     </button>
                     
-                    <p class="text-xs text-center text-green-400/70 mt-4">We'll spin back with a quote in 24 hours!</p>
+                    <p class="text-xs text-center text-gray-500 mt-4">We will contact you within 24 hours with a quote.</p>
                 </form>
             </div>
         </main>
