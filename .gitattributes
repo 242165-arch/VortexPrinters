@@ -11,6 +11,7 @@
 
 # Declare files that are always binary
 # (Git usually catches these, but it doesn't hurt)
+*.ttf  binary
 *.png  binary
 *.jpg  binary
 *.jpeg binary
