@@ -22,3 +22,4 @@
 
 # Ensure SVG is treated as text (since it's XML)
 *.svg  text
+font/NOTICE text

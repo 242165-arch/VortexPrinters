@@ -1,5 +1,16 @@
 /* css/style.css */
+/* Register the font file */
+@font-face {
+    font-family: 'MontserratLocal';
+    src: url('/font/Montseratt.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
 
+/* Create your custom class */
+.funs {
+    font-family: 'MontserratLocal', sans-serif !important;
+}
 /* 1. The Container: Sits behind everything */
 .vortex-bg-container {
     position: fixed;
