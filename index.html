@@ -1,92 +1,178 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>CustomDesigns</title>
+        <title>CustomDesigns | Interactive</title>
         <meta charset="UTF-8">
         <script src="js/headglow.js"></script>
         <link rel="stylesheet" href="css/style.css">
         <link rel="icon" type="image/png" href="img/logo.png">
         <script src="js/glow.js"></script>
-        <meta name="description" content="This website belongs to the buisness named CustomDesigns. We at CustomDesigns model and print interesting fidgets, gaming mice, and more!">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="css/fontawesome.css">
         <script>
             tailwind.config = { 
               theme: { 
                 extend: { 
-                  colors: {
-                    vortex: {
-                      dark: "#000000",
-                      light: "#0a0a0a",
-                      accent: "#262626", 
-                      hover: "#404040"
-                    }
-                  },
-                  fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    tech: ['Orbitron', 'sans-serif']
-                  }
+                  colors: { vortex: { dark: "#000000", light: "#0a0a0a", accent: "#262626", hover: "#404040" } },
+                  fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] }
                 }
               }
             }
         </script>
+        <style>
+            body { margin: 0; background: black; color: white; }
+            
+            /* Background Gears */
+            .gear-bg { position: fixed; color: rgba(34, 197, 94, 0.05); z-index: -1; pointer-events: none; }
+            .gear-1 { top: 10%; left: -5%; width: 300px; }
+            .gear-2 { bottom: 10%; right: -5%; width: 400px; }
+
+            /* Apple-style sticky container */
+            .scroll-container {
+                height: 300vh; /* Lengthens the scroll area for the animation */
+                position: relative;
+            }
+
+            .sticky-wrapper {
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                background: radial-gradient(circle at center, #051a0a 0%, #000 100%);
+            }
+
+            /* The "Blueprint" elements that we will manipulate via JS */
+            #blueprint-grid {
+                position: absolute;
+                width: 200%;
+                height: 200%;
+                background-image: linear-gradient(rgba(34, 197, 94, 0.2) 1px, transparent 1px), 
+                                  linear-gradient(90deg, rgba(34, 197, 94, 0.2) 1px, transparent 1px);
+                background-size: 60px 60px;
+                transform: perspective(500px) rotateX(60deg) translateY(0px);
+            }
+
+            #scanner {
+                position: absolute;
+                width: 100%;
+                height: 4px;
+                background: #4ade80;
+                box-shadow: 0 0 30px #4ade80;
+                top: 0;
+                z-index: 20;
+            }
+
+            .hero-lock {
+                lg:sticky lg:top-40 self-start;
+            }
+        </style>
     </head>
     
-    <body class="bg-transparent text-white relative">
+    <body class="overflow-x-hidden">
 
-        <div class="vortex-bg-container">
-            <div class="blob blob-1"></div>
-            <div class="blob blob-2"></div>
-            <div class="blob blob-3"></div>
-            <div class="blob blob-4"></div>
-            <div class="blob blob-5"></div>
-        </div>
+        <svg id="gear1" class="gear-bg gear-1" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
 
-        <nav class="flex items-center justify-between p-6 bg-vortex-light/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
-        <div class="text-2xl font-tech text-white tracking-tighter">Custom<span class="text-green-400">Designs</span></div>
-            <div class="space-x-6">
-                <a href="#" class="hover:text-green-400 transition-colors funs duration-300">Home</a>
-                <a href="products.html" class="hover:text-green-400 funs transition-colors duration-300">Products</a>
-                <a href="about.html" class="hover:text-green-400 funs transition-colors duration-300">About Us</a>
-                <a href="contact.html" class="hover:text-green-400 funs transition-colors duration-300">Contact</a>
+        <nav class="flex items-center justify-between p-8 bg-transparent sticky top-0 z-50">
+            <div class="text-2xl font-tech text-white tracking-tighter">Custom<span class="text-green-400">Designs</span></div>
+            <div class="space-x-8">
+                <a href="#" class="hover:text-green-400 transition-colors">Home</a>
+                <a href="products.html" class="hover:text-green-400 transition-colors">Products</a>
+                <a href="about.html" class="hover:text-green-400 transition-colors">About Us</a>
+                <a href="contact.html" class="hover:text-green-400 transition-colors">Contact</a>
             </div>
         </nav>
 
-        <header class="text-center py-20 relative z-10">
-            <h1 class="text-5xl font-tech mb-4 drop-shadow-xl">Welcome to Custom <span class="text-green-400">Designs</span></h1>
-            <p class="text-xl text-gray-200 funs drop-shadow-md max-w-2xl mt-5 pt-5 pb-4 mx-auto">Your destination for custom 3D printed fidgets, gaming mice, and more!</p>
-        </header>
+        <main class="flex flex-col lg:flex-row items-start justify-between px-12 py-12 gap-16 relative z-10">
+            <header class="lg:w-1/2 lg:sticky lg:top-40 self-start">
+                <h1 class="text-6xl font-tech mb-6 leading-tight">Welcome to <br>Custom <span class="text-green-400">Designs</span></h1>
+                <p class="text-xl text-gray-400 mb-10 max-w-lg funs">Your destination for precision printing and custom design solutions.</p>
+            </header>
 
-        <section class="py-16 px-6 relative z-10">
-            <h2 class="text-3xl font-tech mb-8 text-center drop-shadow-lg">Our Products</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <section class="flex flex-col lg:flex-row items-start justify-between px-12 py-12 gap-16 relative z-10 lg:w-1/3 lg:sticky lg:top-28 self-start flex items-start justify-center pb-96">
+                <img id="cursor-logo" src="img/logo.jpg" alt="CustomDesigns logo" class="leading-tight w-full max-w-md h-auto object-contain will-change-transform">
+            </section>
+        </main>
+
+        <section class="scroll-container">
+            <div class="sticky-wrapper">
+                <div id="blueprint-grid"></div>
+                <div id="scanner"></div>
                 
-                <div class="bg-vortex-light/60 funs backdrop-blur-lg rounded-xl shadow-2xl p-6 border border-white/10 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-1">
-                    <img src="img/FIDGET.png" alt="Product Image" class="w-full h-auto mb-4 rounded shadow-lg">
-                    <h3 class="text-xl font-semibold mb-2">Custom Fidget</h3>
-                    <p class="text-gray-300 mb-4">A unique fidget designed to keep you focused and entertained.</p>
-                    <a href="buy/fidget.html" class="bg-vortex-accent hover:bg-vortex-hover font-bold py-2 px-4 rounded w-full transition-colors duration-300 shadow-lg text-green-400">Buy Now</a>
+                <div class="relative z-30 text-center px-4">
+                    <h2 id="scroll-text" class="text-5xl md:text-8xl font-tech text-white opacity-0 transform scale-50 transition-all">
+                        PRECISION <span class="text-green-400">PRINTING</span>
+                    </h2>
                 </div>
-
-                <div class="bg-vortex-light/60 funs backdrop-blur-lg rounded-xl shadow-2xl p-6 border border-white/10 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-1">
-                    <img src="img/mouse.png" alt="Product Image" class="w-full h-auto mb-4 rounded shadow-lg">
-                    <h3 class="text-xl font-semibold mb-2">Gaming Mouse</h3>
-                    <p class="text-gray-300 mb-4">Ergonomic design with precision tracking for the ultimate gaming edge.</p>
-                    <a href="buy/mouse.html" class="bg-vortex-accent hover:bg-vortex-hover font-bold py-2 px-4 rounded w-full transition-colors duration-300 shadow-lg text-green-400">Buy Now</a>
-                </div>
-
-                 <div class="bg-vortex-light/60 funs backdrop-blur-lg rounded-xl shadow-2xl p-6 border border-white/10 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-1">
-                    <img src="img/acessesories.png" alt="Product Image" class="w-full h-auto mb-4 rounded shadow-lg">
-                    <h3 class="text-xl font-semibold mb-2">Accessories</h3>
-                    <p class="text-gray-300 mb-4">Spare parts, cables, and custom faceplates for your gear.</p>
-                    <a href="buy/accessories.html" class="bg-vortex-accent hover:bg-vortex-hover font-bold py-2 px-4 rounded w-full transition-colors duration-300 shadow-lg text-green-400">Buy Now</a>
-                </div>
-
             </div>
-            <div id="learn" class="text-center mt-12">
-                <a href="products.html" class="inline-block bg-green-400 hover:bg-green-500 text-black font-bold py-3 px-6 rounded transition-colors duration-300 shadow-lg">View All Products</a>
         </section>
+
+        <footer class="h-screen flex items-center justify-center bg-black">
+            <h2 class="text-2xl font-tech">Ready to Start? <a href="contact.html" class="text-green-400 underline">Contact Us</a></h2>
+        </footer>
+
+        <script>
+            // This script handles the "rewind" logic
+            const cursorLogo = document.getElementById('cursor-logo');
+            let logoX = 0;
+            let logoY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            if (cursorLogo) {
+                window.addEventListener('mousemove', (event) => {
+                    const rect = cursorLogo.getBoundingClientRect();
+                    const logoCenterX = rect.left + (rect.width / 2);
+                    const logoCenterY = rect.top + (rect.height / 2);
+
+                    const deltaX = event.clientX - logoCenterX;
+                    const deltaY = event.clientY - logoCenterY;
+                    const maxMove = 36;
+
+                    targetX = Math.max(-maxMove, Math.min(maxMove, deltaX * 0.08));
+                    targetY = Math.max(-maxMove, Math.min(maxMove, deltaY * 0.08));
+                });
+
+                const animateLogo = () => {
+                    logoX += (targetX - logoX) * 0.16;
+                    logoY += (targetY - logoY) * 0.16;
+                    cursorLogo.style.transform = `translate3d(${logoX}px, ${logoY}px, 0)`;
+                    requestAnimationFrame(animateLogo);
+                };
+                animateLogo();
+            }
+
+            window.addEventListener('scroll', () => {
+                const scrollContainer = document.querySelector('.scroll-container');
+                const scanner = document.getElementById('scanner');
+                const grid = document.getElementById('blueprint-grid');
+                const text = document.getElementById('scroll-text');
+                const gear = document.getElementById('gear1');
+
+                // Calculate how much of the scroll container is visible
+                const rect = scrollContainer.getBoundingClientRect();
+                const scrollPercent = Math.min(Math.max(-rect.top / (rect.height - window.innerHeight), 0), 1);
+
+                // 1. Move the Scanner Line based on scroll
+                scanner.style.top = (scrollPercent * 100) + "%";
+
+                // 2. Zoom the Grid based on scroll
+                grid.style.backgroundPosition = `0px ${scrollPercent * 500}px`;
+                
+                // 3. Scale and Fade the text based on scroll
+                if(scrollPercent > 0.1) {
+                    text.style.opacity = scrollPercent * 1.5;
+                    text.style.transform = `scale(${0.5 + (scrollPercent * 0.5)})`;
+                } else {
+                    text.style.opacity = 0;
+                }
+
+                // 4. Rotate the background gear faster as you scroll
+                gear.style.transform = `rotate(${scrollPercent * 720}deg)`;
+            });
+        </script>
 
     </body>
 </html>
