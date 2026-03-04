@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>CustomDesigns</title>
+        <title>CustomDesigns - 3D Print Experience</title>
         <meta charset="UTF-8">
-        <script src="js/headglow.js"></script>
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="icon" type="image/png" href="img/logo.png">
-        <script src="js/glow.js"></script>
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
         <script>
@@ -20,64 +16,84 @@
             }
         </script>
         <style>
-            body { margin: 0; background: black; color: white; }
+            body { margin: 0; background: black; color: white; overflow-x: hidden; }
+            .gear-bg { position: fixed; color: rgba(34, 197, 94, 0.03); z-index: -1; pointer-events: none; }
+            .scroll-container { height: 200vh; position: relative; }
             
-            /* Background Gears */
-            .gear-bg { position: fixed; color: rgba(34, 197, 94, 0.05); z-index: -1; pointer-events: none; }
-            .gear-1 { top: 10%; left: -5%; width: 300px; }
-            .gear-2 { bottom: 10%; right: -5%; width: 400px; }
-
-            /* Apple-style sticky container */
-            .scroll-container {
-                height: 300vh; /* Lengthens the scroll area for the animation */
-                position: relative;
-            }
-
             .sticky-wrapper {
                 position: sticky;
                 top: 0;
                 height: 100vh;
                 display: flex;
-                align-items: center;
+                align-items: center; 
                 justify-content: center;
                 overflow: hidden;
-                background: radial-gradient(circle at center, #051a0a 0%, #000 100%);
+                background: radial-gradient(circle at center, #022c16 0%, #000 100%);
             }
 
-            /* The "Blueprint" elements that we will manipulate via JS */
-            #blueprint-grid {
-                position: absolute;
-                width: 200%;
-                height: 200%;
-                background-image: linear-gradient(rgba(34, 197, 94, 0.2) 1px, transparent 1px), 
-                                  linear-gradient(90deg, rgba(34, 197, 94, 0.2) 1px, transparent 1px);
-                background-size: 60px 60px;
-                transform: perspective(500px) rotateX(60deg) translateY(0px);
+            /* 3D Object Styling */
+            #object-container {
+                perspective: 1000px;
+                width: 300px;
+                height: 300px;
+                position: relative;
             }
 
-            #scanner {
-                position: absolute;
+            #printing-object {
                 width: 100%;
+                height: 100%;
+                position: relative;
+                transform-style: preserve-3d;
+                transform: rotateX(-20deg) rotateY(45deg);
+                border: 2px solid rgba(74, 222, 128, 0.5);
+                background: rgba(74, 222, 128, 0.1);
+                box-shadow: 0 0 20px rgba(74, 222, 128, 0.2);
+            }
+
+            /* Adding a "Laser" line on the print edge */
+            #printing-object::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; right: 0;
                 height: 4px;
                 background: #4ade80;
-                box-shadow: 0 0 30px #4ade80;
-                top: 0;
-                z-index: 20;
+                box-shadow: 0 0 15px #4ade80, 0 0 30px #4ade80;
+                z-index: 50;
             }
 
-            .hero-lock {
-                lg:sticky lg:top-40 self-start;
+            #print-bed {
+                position: absolute;
+                width: 200%;
+                height: 150%;
+                top: 40%;
+                background-image: 
+                    linear-gradient(rgba(34, 197, 94, 0.2) 2px, transparent 2px), 
+                    linear-gradient(90deg, rgba(34, 197, 94, 0.2) 2px, transparent 2px);
+                background-size: 60px 60px;
+                transform: perspective(600px) rotateX(75deg);
+                transform-origin: top center;
+                mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 65%);
+                -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 65%);
+            }
+
+            @keyframes print-zip {
+                0% { left: -10%; }
+                100% { left: 110%; }
+            }
+            #extruder-assembly {
+                animation: print-zip 0.5s linear infinite alternate;
             }
         </style>
     </head>
     
-    <body class="overflow-x-hidden">
+    <body>
+        <svg id="gear1" class="gear-bg" style="top: 10%; left: -5%; width: 400px;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
 
-        <svg id="gear1" class="gear-bg gear-1" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-
-        <nav class="flex items-center justify-between p-8 bg-transparent sticky top-0 z-50">
-            <div class="text-2xl font-tech text-white tracking-tighter">Custom<span class="text-green-400">Designs</span></div>
-            <div class="space-x-8">
+        <nav class="flex items-center justify-between p-8 sticky top-0 z-50 backdrop-blur-sm bg-black/20">
+            <div class="text-2xl font-tech text-white">Custom<span class="text-green-400">Designs</span></div>
+            <div class="space-x-8 font-semibold">
                 <a href="#" class="hover:text-green-400 transition-colors">Home</a>
                 <a href="products.html" class="hover:text-green-400 transition-colors">Products</a>
                 <a href="about.html" class="hover:text-green-400 transition-colors">About Us</a>
@@ -85,94 +101,102 @@
             </div>
         </nav>
 
-        <main class="flex flex-col lg:flex-row items-start justify-between px-12 py-12 gap-16 relative z-10">
-            <header class="lg:w-1/2 lg:sticky lg:top-40 self-start">
-                <h1 class="text-6xl font-tech mb-6 leading-tight">Welcome to <br>Custom <span class="text-green-400">Designs</span></h1>
-                <p class="text-xl text-gray-400 mb-10 max-w-lg funs">Your destination for precision printing and custom design solutions.</p>
+        <main class="flex flex-col lg:flex-row items-center justify-between px-12 py-12 gap-16 relative z-10 min-h-[110vh]">
+            <header id="hero-text" class="lg:w-1/2 lg:mt-12">
+                <h1 class="text-6xl lg:text-8xl font-tech mb-6 leading-tight">Custom<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Designs</span></h1>
+                <p class="text-xl text-gray-300 mb-10 max-w-lg font-light">Architectural Precision.</p>
             </header>
-
-            <section class="lg:w-1/3 lg:sticky hero-lock lg:top-40 self-start flex items-start justify-center pb-96">
-                <img id="cursor-logo" src="img/logo.jpg" alt="CustomDesigns logo" class="w-full max-w-md h-auto object-contain will-change-transform">
+            <section class="lg:w-1/3 flex justify-center">
+                <img id="cursor-logo" src="img/logo.jpg" alt="Logo" class="w-full max-w-md h-auto rounded-xl border border-green-500/20">
             </section>
         </main>
 
-        <section class="scroll-container">
+        <section id="trigger-section" class="scroll-container">
             <div class="sticky-wrapper">
-                <div id="blueprint-grid"></div>
-                <div id="scanner"></div>
+                <div id="print-bed"></div>
                 
-                <div class="relative z-30 text-center px-4">
-                    <h2 id="scroll-text" class="text-5xl md:text-8xl font-tech text-white opacity-0 transform scale-50 transition-all">
-                        PRECISION <span class="text-green-400">PRINTING</span>
-                    </h2>
+                <div id="object-container">
+                    <div id="printing-object" style="clip-path: inset(100% 0 0 0);"></div>
+
+                    <div id="extruder-rail" class="absolute w-[140%] left-[-20%] h-[2px] bg-green-400/30 z-50 top-full">
+                        <div id="extruder-assembly" class="absolute top-[-4px] left-0 opacity-0">
+                            <div class="w-[3px] h-[50vh] absolute bottom-[6px] left-[5px] bg-gradient-to-t from-green-400 to-transparent shadow-[0_0_15px_#4ade80]"></div>
+                            <div class="w-4 h-4 rounded-full bg-white shadow-[0_0_20px_#4ade80]"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <footer class="h-screen flex items-center justify-center bg-black">
-            <h2 class="text-2xl font-tech">Ready to Start? <a href="contact.html" class="text-green-400 underline">Contact Us</a></h2>
+        <footer class="h-96 flex flex-col items-center justify-center bg-[#020617] border-t border-green-900/30">
+            <a href="contact.html" class="px-10 py-4 border-2 border-green-500 text-green-400 font-tech">INITIALIZE CONTACT</a>
         </footer>
 
         <script>
-            // This script handles the "rewind" logic
+            const heroShiftUp = 150; 
+
             const cursorLogo = document.getElementById('cursor-logo');
-            let logoX = 0;
-            let logoY = 0;
-            let targetX = 0;
-            let targetY = 0;
+            const heroText = document.getElementById('hero-text');
+            const gear = document.getElementById('gear1');
+            const triggerSection = document.getElementById('trigger-section');
+            const rail = document.getElementById('extruder-rail');
+            const extruderTip = document.getElementById('extruder-assembly');
+            const printBed = document.getElementById('print-bed');
+            const object = document.getElementById('printing-object');
+            const objectContainer = document.getElementById('object-container');
 
-            if (cursorLogo) {
-                window.addEventListener('mousemove', (event) => {
-                    const rect = cursorLogo.getBoundingClientRect();
-                    const logoCenterX = rect.left + (rect.width / 2);
-                    const logoCenterY = rect.top + (rect.height / 2);
+            let mouseX = 0, mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX - window.innerWidth / 2) * 0.03;
+                mouseY = (e.clientY - window.innerHeight / 2) * 0.03;
+            });
 
-                    const deltaX = event.clientX - logoCenterX;
-                    const deltaY = event.clientY - logoCenterY;
-                    const maxMove = 36;
-
-                    targetX = Math.max(-maxMove, Math.min(maxMove, deltaX * 0.08));
-                    targetY = Math.max(-maxMove, Math.min(maxMove, deltaY * 0.08));
-                });
-
-                const animateLogo = () => {
-                    logoX += (targetX - logoX) * 0.16;
-                    logoY += (targetY - logoY) * 0.16;
-                    cursorLogo.style.transform = `translate3d(${logoX}px, ${logoY}px, 0)`;
-                    requestAnimationFrame(animateLogo);
-                };
-                animateLogo();
-            }
-
-            window.addEventListener('scroll', () => {
-                const scrollContainer = document.querySelector('.scroll-container');
-                const scanner = document.getElementById('scanner');
-                const grid = document.getElementById('blueprint-grid');
-                const text = document.getElementById('scroll-text');
-                const gear = document.getElementById('gear1');
-
-                // Calculate how much of the scroll container is visible
-                const rect = scrollContainer.getBoundingClientRect();
-                const scrollPercent = Math.min(Math.max(-rect.top / (rect.height - window.innerHeight), 0), 1);
-
-                // 1. Move the Scanner Line based on scroll
-                scanner.style.top = (scrollPercent * 100) + "%";
-
-                // 2. Zoom the Grid based on scroll
-                grid.style.backgroundPosition = `0px ${scrollPercent * 500}px`;
+            function animate() {
+                const windowHeight = window.innerHeight;
+                const currentScrollY = window.scrollY;
                 
-                // 3. Scale and Fade the text based on scroll
-                if(scrollPercent > 0.1) {
-                    text.style.opacity = scrollPercent * 1.5;
-                    text.style.transform = `scale(${0.5 + (scrollPercent * 0.5)})`;
-                } else {
-                    text.style.opacity = 0;
+                const containerRect = objectContainer.getBoundingClientRect();
+                const containerAbsoluteTop = containerRect.top + currentScrollY;
+                
+                const stopPoint = (containerAbsoluteTop - (windowHeight / 2) - 10) - heroShiftUp;
+                const scrollMove = Math.min(currentScrollY, stopPoint);
+                const finalY = scrollMove - heroShiftUp;
+
+                // Hero Movement & Fade
+                heroText.style.transform = `translate3d(0, ${finalY}px, 0)`;
+                cursorLogo.style.transform = `translate3d(${mouseX}px, ${mouseY + finalY}px, 0)`;
+                gear.style.top = `calc(10% - ${heroShiftUp}px)`;
+                gear.style.transform = `rotate(${currentScrollY * 0.1}deg)`;
+
+                const fadeDistance = 200;
+                const opacity = Math.max(0, 1 - (currentScrollY - (stopPoint - fadeDistance)) / fadeDistance);
+                heroText.style.opacity = opacity;
+                cursorLogo.style.opacity = opacity;
+
+                // Printing Progress
+                const rect = triggerSection.getBoundingClientRect();
+                let scrollPercent = 0;
+                if (rect.top <= 0) {
+                    scrollPercent = Math.min(Math.max(-rect.top / (rect.height - windowHeight), 0), 1);
                 }
 
-                // 4. Rotate the background gear faster as you scroll
-                gear.style.transform = `rotate(${scrollPercent * 720}deg)`;
-            });
-        </script>
+                // Grow the object from bottom to top
+                const insetTop = 100 - (scrollPercent * 100);
+                object.style.clipPath = `inset(${insetTop}% 0 0 0)`; 
+                rail.style.top = `${insetTop}%`;
 
+                if (scrollPercent > 0.01 && scrollPercent < 0.99) {
+                    extruderTip.style.opacity = 1;
+                    printBed.style.backgroundPosition = `center ${scrollPercent * 80}px`;
+                    // Rotate the object slightly as it prints for effect
+                    object.style.transform = `rotateX(-20deg) rotateY(${45 + (scrollPercent * 20)}deg)`;
+                } else {
+                    extruderTip.style.opacity = 0;
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        </script>
     </body>
 </html>
