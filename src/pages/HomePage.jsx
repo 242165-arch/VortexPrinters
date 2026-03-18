@@ -46,7 +46,7 @@ function HomePage() {
 
         <div data-reveal="up" className="hero__visual reveal-on-scroll" style={revealStyle('short')}>
           <div className="hero-panel hero-panel--primary">
-            <img src="/img/stand.jpg" alt="CustomDesigns printed stand" />
+            <img src="/img/acessesories.png" alt="CustomDesigns printed accessories" />
           </div>
           <div
             data-reveal="right"
