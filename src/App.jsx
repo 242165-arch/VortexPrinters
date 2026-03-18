@@ -18,7 +18,9 @@ function App() {
       <div className="site-noise" aria-hidden="true" />
       <header className="site-header">
         <NavLink className="brand-mark" to="/">
-          <span className="brand-mark__badge">CD</span>
+          <span className="brand-mark__badge">
+            <img src="/img/logo.png" alt="CustomDesigns logo" />
+          </span>
           <span>
             CustomDesigns
             <small>3D printed objects with a sharper point of view</small>

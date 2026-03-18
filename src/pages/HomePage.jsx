@@ -45,7 +45,7 @@ function HomePage() {
 
         <div className="hero__visual">
           <div className="hero-panel hero-panel--primary">
-            <img src="/img/logo.jpg" alt="CustomDesigns logo render" />
+            <img src="/img/stand.jpg" alt="CustomDesigns printed stand" />
           </div>
           <div className="hero-panel hero-panel--floating">
             <p>Current focus</p>
