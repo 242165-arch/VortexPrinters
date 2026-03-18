@@ -93,22 +93,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section data-reveal="fade" className="section split-callout reveal-on-scroll">
-        <div data-reveal="left" className="reveal-on-scroll" style={revealStyle('short')}>
-          <p className="eyebrow">Why this redesign matters</p>
-          <h2>A storefront that now looks like a design studio instead of a class project.</h2>
-        </div>
-        <div data-reveal="right" className="callout-card reveal-on-scroll" style={revealStyle('medium')}>
-          <p>
-            The new React app gives you one system for layout, products, and
-            inquiry flows. Adding another item is now a data update, not
-            another full HTML page.
-          </p>
-          <Link className="button" to="/about">
-            See the Studio
-          </Link>
-        </div>
-      </section>
+
     </>
   );
 }
