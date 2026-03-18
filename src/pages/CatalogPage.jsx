@@ -3,7 +3,7 @@ import { catalog } from '../data/catalog';
 
 function CatalogPage() {
   return (
-    <section className="page-shell">
+    <section data-reveal="fade" className="page-shell reveal-on-scroll">
       <div className="section-heading">
         <p className="eyebrow">Catalog</p>
         <h1>Products and request-ready concepts.</h1>

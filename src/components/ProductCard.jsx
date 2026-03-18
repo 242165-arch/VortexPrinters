@@ -1,8 +1,13 @@
+import { revealStyle } from '../utils/animations';
 import { Link } from 'react-router-dom';
 
 function ProductCard({ product }) {
   return (
-    <article className="product-card">
+    <article
+      data-reveal="up"
+      className="product-card reveal-on-scroll"
+      style={revealStyle('short')}
+    >
       <div className="product-card__media">
         <img src={product.image} alt={product.alt} loading="lazy" />
       </div>

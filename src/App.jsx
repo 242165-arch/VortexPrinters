@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { initScrollReveal } from './utils/animations';
 
 const navItems = [
   { to: '/', label: 'Home', end: true },
@@ -12,6 +14,11 @@ function App() {
   const detailSlug = location.pathname.startsWith('/products/')
     ? location.pathname.split('/').pop()
     : null;
+
+  useEffect(() => {
+    const teardown = initScrollReveal();
+    return teardown;
+  }, [location.pathname, location.search]);
 
   return (
     <div className="site-shell">
