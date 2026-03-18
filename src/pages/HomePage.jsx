@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { catalog, featuredSlugs, processSteps } from '../data/catalog';
+import { revealStyle } from '../utils/animations';
 
 function HomePage() {
   const featured = catalog.filter((item) => featuredSlugs.includes(item.slug));
@@ -8,7 +9,7 @@ function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero__copy">
+        <div className="hero__copy reveal-up" style={revealStyle('none')}>
           <p className="eyebrow">Custom 3D printed goods</p>
           <h1>
             Built like studio pieces.
@@ -43,11 +44,14 @@ function HomePage() {
           </ul>
         </div>
 
-        <div className="hero__visual">
+        <div className="hero__visual reveal-up" style={revealStyle('short')}>
           <div className="hero-panel hero-panel--primary">
             <img src="/img/stand.jpg" alt="CustomDesigns printed stand" />
           </div>
-          <div className="hero-panel hero-panel--floating">
+          <div
+            className="hero-panel hero-panel--floating reveal-up"
+            style={revealStyle('medium')}
+          >
             <p>Current focus</p>
             <strong>Functional desk objects plus expressive gamer gear</strong>
           </div>
@@ -74,7 +78,11 @@ function HomePage() {
         </div>
         <div className="process-grid">
           {processSteps.map((step, index) => (
-            <article className="process-card" key={step.title}>
+            <article
+              className="process-card reveal-up"
+              key={step.title}
+              style={revealStyle(index === 0 ? 'short' : index === 1 ? 'medium' : 'long')}
+            >
               <span>{String(index + 1).padStart(2, '0')}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
