@@ -1,0 +1,20 @@
+{
+  "name": "customdesigns",
+  "version": "2.0.0",
+  "description": "3d printing things!",
+  "homepage": "https://github.com/242165-arch/VortexPrinters#readme",
+  "bugs": {
+    "url": "https://github.com/242165-arch/VortexPrinters/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/242165-arch/VortexPrinters.git"
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "author": "Lakshya D and Divit M",
+  "type": "commonjs",
+  "main": "index.html",
+  "scripts": {
+    "test": "firebase deploy"
+  }
+}
