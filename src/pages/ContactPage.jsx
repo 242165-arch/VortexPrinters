@@ -69,7 +69,7 @@ function ContactPage() {
           </form>
         </div>
 
-        <aside className="contact-panel contact-panel--secondary">
+        <aside className="contact-panel section--band">
           <p className="eyebrow">Direct line</p>
           <a className="contact-link" href="mailto:mohandivit@gmail.com">
             mohandivit@gmail.com
