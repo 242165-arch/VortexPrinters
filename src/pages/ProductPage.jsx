@@ -20,11 +20,15 @@ function ProductPage() {
   }
 
   return (
-    <section className="page-shell product-detail">
-      <div className="product-detail__media">
+    <section data-reveal="fade" className="page-shell product-detail reveal-on-scroll">
+      <div data-reveal="right" className="product-detail__media reveal-on-scroll">
         <img src={product.image} alt={product.alt} />
+        <div className="product-detail__badge">
+          <span>Customizable</span>
+          <strong>Colors, sizing, and branding available</strong>
+        </div>
       </div>
-      <div className="product-detail__content">
+      <div data-reveal="left" className="product-detail__content reveal-on-scroll">
         <p className="eyebrow">{product.category}</p>
         <h1>{product.name}</h1>
         <p className="product-detail__lede">{product.description}</p>

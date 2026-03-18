@@ -7,7 +7,7 @@ function ContactPage() {
   const selectedProduct = catalog.find((item) => item.slug === selectedSlug);
 
   return (
-    <section className="page-shell contact-layout">
+    <section data-reveal="fade" className="page-shell contact-layout reveal-on-scroll">
       <div className="section-heading">
         <p className="eyebrow">Contact</p>
         <h1>Start with a product, a sketch, or just a rough idea.</h1>
@@ -18,7 +18,7 @@ function ContactPage() {
       </div>
 
       <div className="contact-grid">
-        <div className="contact-panel">
+        <div data-reveal="up" className="contact-panel reveal-on-scroll">
           <p className="eyebrow">Inquiry form</p>
           {selectedProduct ? (
             <p className="contact-note">
@@ -69,18 +69,28 @@ function ContactPage() {
           </form>
         </div>
 
-        <aside className="contact-panel section--band">
+        <aside data-reveal="left" className="contact-panel section--band reveal-on-scroll">
           <p className="eyebrow">Direct line</p>
           <a className="contact-link" href="mailto:mohandivit@gmail.com">
             mohandivit@gmail.com
           </a>
-            <a className="contact-link" href="mailto:gamingboi7654@gmail.com">
-              gamingboi7654@gmail.com
+          <a className="contact-link" href="mailto:gamingboi7654@gmail.com">
+            gamingboi7654@gmail.com
           </a>
           <p className="page-copy">
             Prefer to browse first? The product catalog gives you a faster
             starting point for common build types.
           </p>
+          <div className="contact-highlights">
+            <div>
+              <span>Typical response</span>
+              <strong>Within 48 hours</strong>
+            </div>
+            <div>
+              <span>Good inputs</span>
+              <strong>Sketches, links, measurements, rough references</strong>
+            </div>
+          </div>
           <Link className="button button--ghost" to="/products">
             Open Catalog
           </Link>
