@@ -104,6 +104,10 @@ textarea {
   z-index: 20;
 }
 
+main {
+  min-width: 0;
+}
+
 .brand-mark {
   display: flex;
   align-items: center;
@@ -111,6 +115,7 @@ textarea {
   font-family: 'Sora', sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
+  min-width: 0;
 }
 
 .brand-mark small {
@@ -142,6 +147,7 @@ textarea {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .site-nav__link,
@@ -272,6 +278,10 @@ textarea {
   margin-top: 24px;
 }
 
+.hero__actions .button {
+  min-width: 0;
+}
+
 .hero__stats {
   list-style: none;
   display: grid;
@@ -304,6 +314,7 @@ textarea {
 .hero__visual {
   position: relative;
   min-height: 500px;
+  min-width: 0;
 }
 
 .hero-panel {
@@ -431,6 +442,7 @@ textarea {
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  flex-wrap: wrap;
 }
 
 .product-card h3,
@@ -563,6 +575,10 @@ textarea {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text);
+}
+
+.contact-form textarea {
+  resize: vertical;
 }
 
 .site-footer {
@@ -704,6 +720,19 @@ textarea {
     align-items: flex-start;
   }
 
+  .site-header {
+    position: static;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .hero__copy,
+  .product-detail__content {
+    min-width: 0;
+  }
+
   .site-footer {
     align-items: flex-start;
   }
@@ -732,16 +761,125 @@ textarea {
     padding: 18px;
   }
 
+  .site-header {
+    gap: 14px;
+  }
+
   .brand-mark small {
     display: none;
   }
 
+  .brand-mark {
+    width: 100%;
+  }
+
+  .brand-mark__badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    flex: 0 0 auto;
+  }
+
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .site-nav__link {
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  .site-header > .button {
+    width: 100%;
+  }
+
+  .hero {
+    gap: 24px;
+    padding: 22px 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 12vw, 3.8rem);
+    line-height: 0.98;
+  }
+
+  .hero__lede,
+  .page-copy,
+  .footer-copy {
+    font-size: 0.96rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+  }
+
+  .hero__stats {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .hero__stats li {
+    padding: 14px;
+  }
+
   .hero-panel--primary {
-    inset: 8px 12px 74px 8px;
+    inset: 8px 10px 82px 8px;
+    transform: rotate(-2deg);
   }
 
   .hero-panel--floating {
-    width: calc(100% - 24px);
-    right: 12px;
+    width: calc(100% - 20px);
+    right: 10px;
+    bottom: 8px;
+    padding: 14px;
+  }
+
+  .hero__visual {
+    min-height: 320px;
+  }
+
+  .section-heading h1,
+  .section-heading h2 {
+    font-size: clamp(1.8rem, 10vw, 2.7rem);
+    line-height: 1.02;
+  }
+
+  .product-card__body,
+  .process-card,
+  .about-card,
+  .callout-card,
+  .product-detail__content,
+  .contact-panel {
+    padding: 18px;
+  }
+
+  .product-detail__media {
+    padding: 12px;
+  }
+
+  .detail-metrics {
+    gap: 12px;
+  }
+
+  .detail-metrics > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .contact-link {
+    font-size: 1.08rem;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-links {
+    width: 100%;
+    gap: 10px 14px;
   }
 }
