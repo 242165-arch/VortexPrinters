@@ -75,7 +75,7 @@ function ContactPage() {
             mohandivit@gmail.com
           </a>
           <div>
-            <span className="eyebrow">Tech support</span>
+            <p className="eyebrow">Tech support</p>
             <a className="contact-link" href="mailto:gamingboi7654@gmail.com">
               gamingboi7654@gmail.com
             </a>
