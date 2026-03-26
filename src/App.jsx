@@ -22,39 +22,47 @@ function App() {
 
   return (
     <div className="site-shell">
+      <div className="site-orb site-orb--one" aria-hidden="true" />
+      <div className="site-orb site-orb--two" aria-hidden="true" />
       <div className="site-noise" aria-hidden="true" />
       <header className="site-header">
-        <NavLink className="brand-mark" to="/">
-          <span className="brand-mark__badge">
-            <img src="/img/logo.png" alt="CustomDesigns logo" />
-          </span>
-          <span>
-            CustomDesigns
-            <small>3D printed objects with a sharper point of view</small>
-          </span>
-        </NavLink>
+        <div className="site-header__topline">
+          <p>Custom 3D objects for desks, drops, and prototypes</p>
+          <span>Based online, shipping custom builds</span>
+        </div>
+        <div className="site-header__bar">
+          <NavLink className="brand-mark" to="/">
+            <span className="brand-mark__badge">
+              <img src="/img/logo.png" alt="CustomDesigns logo" />
+            </span>
+            <span>
+              CustomDesigns
+              <small>Sharper printed goods with real-world utility</small>
+            </span>
+          </NavLink>
 
-        <nav className="site-nav" aria-label="Primary">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `site-nav__link${isActive ? ' is-active' : ''}`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+          <nav className="site-nav" aria-label="Primary">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `site-nav__link${isActive ? ' is-active' : ''}`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
-        <NavLink
-          className="button button--small button--ghost"
-          to={detailSlug ? `/contact?product=${detailSlug}` : '/contact'}
-        >
-          Start a Build
-        </NavLink>
+          <NavLink
+            className="button button--small"
+            to={detailSlug ? `/contact?product=${detailSlug}` : '/contact'}
+          >
+            Start a Build
+          </NavLink>
+        </div>
       </header>
 
       <main>
@@ -62,17 +70,21 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <div>
+        <div className="site-footer__lead">
           <p className="eyebrow">CustomDesigns</p>
+          <h2>Not a hobby-shop template. A small product studio with a printer.</h2>
           <p className="footer-copy">
-            Print-forward gear, prototypes, and desk objects designed to feel
-            intentional in the hand and on the shelf.
+            Functional objects, expressive accessories, and fast-turn prototypes
+            with a cleaner visual standard than the usual print catalog.
           </p>
         </div>
-        <div className="footer-links">
-          <NavLink to="/products">Catalog</NavLink>
-          <NavLink to="/about">Studio</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
+        <div className="site-footer__meta">
+          <div className="footer-links">
+            <NavLink to="/products">Catalog</NavLink>
+            <NavLink to="/about">Studio</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
+          </div>
+          <p className="footer-note">Built for custom orders, one-offs, and short runs.</p>
         </div>
       </footer>
     </div>
