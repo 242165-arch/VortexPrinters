@@ -1,18 +1,18 @@
 :root {
   color-scheme: dark;
-  --bg: #071018;
-  --bg-deep: #03070c;
-  --panel: rgba(11, 21, 32, 0.82);
-  --panel-strong: rgba(8, 15, 24, 0.94);
-  --panel-soft: rgba(15, 28, 42, 0.72);
-  --text: #f4efe7;
-  --muted: #9fb0be;
-  --line: rgba(184, 214, 255, 0.14);
-  --line-strong: rgba(184, 214, 255, 0.28);
-  --accent: #ff8f3c;
-  --accent-2: #ffd083;
-  --accent-cool: #78d6ff;
-  --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+  --bg: #061008;
+  --bg-deep: #010301;
+  --panel: rgba(6, 16, 8, 0.84);
+  --panel-strong: rgba(3, 10, 4, 0.94);
+  --panel-soft: rgba(10, 28, 12, 0.72);
+  --text: #eef7ee;
+  --muted: #9bc4a0;
+  --line: rgba(90, 255, 130, 0.16);
+  --line-strong: rgba(90, 255, 130, 0.32);
+  --accent: #2dfc6c;
+  --accent-2: #8fff86;
+  --accent-cool: #44d85a;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
   --radius-xl: 32px;
   --radius-lg: 24px;
   --radius-md: 18px;
@@ -31,10 +31,10 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(120, 214, 255, 0.18), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(255, 143, 60, 0.22), transparent 24%),
-    radial-gradient(circle at 50% 100%, rgba(255, 208, 131, 0.14), transparent 30%),
-    linear-gradient(180deg, #09121b 0%, #071018 42%, #05090f 100%);
+    radial-gradient(circle at top left, rgba(45, 252, 108, 0.18), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(143, 255, 134, 0.12), transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(68, 216, 90, 0.14), transparent 30%),
+    linear-gradient(180deg, #050805 0%, #030503 42%, #000000 100%);
   color: var(--text);
 }
 
@@ -84,7 +84,7 @@ textarea {
   left: -120px;
   width: 280px;
   height: 280px;
-  background: radial-gradient(circle, rgba(120, 214, 255, 0.45), transparent 68%);
+  background: radial-gradient(circle, rgba(45, 252, 108, 0.4), transparent 68%);
 }
 
 .site-orb--two {
@@ -92,7 +92,7 @@ textarea {
   top: 48vh;
   width: 340px;
   height: 340px;
-  background: radial-gradient(circle, rgba(255, 143, 60, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(143, 255, 134, 0.24), transparent 70%);
   animation-delay: -7s;
 }
 
@@ -524,7 +524,7 @@ main {
 
 .section--band {
   background:
-    linear-gradient(135deg, rgba(255, 143, 60, 0.12), transparent 38%),
+    linear-gradient(135deg, rgba(76, 255, 60, 0.12), transparent 38%),
     linear-gradient(180deg, rgba(120, 214, 255, 0.08), transparent 42%),
     var(--panel);
 }

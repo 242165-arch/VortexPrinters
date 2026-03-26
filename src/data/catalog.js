@@ -1,6 +1,11 @@
 import products from './products.json';
 
-export const catalog = products;
+const withBase = (path) => `${import.meta.env.BASE_URL}${String(path).replace(/^\//, '')}`;
+
+export const catalog = products.map((product) => ({
+  ...product,
+  image: withBase(product.image),
+}));
 
 export const featuredSlugs = ['custom-fidget', 'gaming-mouse-shell', 'device-stand'];
 

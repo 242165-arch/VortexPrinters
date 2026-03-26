@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { initScrollReveal } from './utils/animations';
 
+const withBase = (path) => `${import.meta.env.BASE_URL}${String(path).replace(/^\//, '')}`;
+
 const navItems = [
   { to: '/', label: 'Home', end: true },
   { to: '/products', label: 'Catalog' },
@@ -33,7 +35,7 @@ function App() {
         <div className="site-header__bar">
           <NavLink className="brand-mark" to="/">
             <span className="brand-mark__badge">
-              <img src="/img/logo.png" alt="CustomDesigns logo" />
+              <img src={withBase('/img/logo.png')} alt="CustomDesigns logo" />
             </span>
             <span>
               CustomDesigns

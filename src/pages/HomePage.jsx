@@ -3,6 +3,8 @@ import ProductCard from '../components/ProductCard';
 import { catalog, featuredSlugs, processSteps } from '../data/catalog';
 import { revealStyle } from '../utils/animations';
 
+const withBase = (path) => `${import.meta.env.BASE_URL}${String(path).replace(/^\//, '')}`;
+
 function HomePage() {
   const featured = catalog.filter((item) => featuredSlugs.includes(item.slug));
 
@@ -55,10 +57,13 @@ function HomePage() {
         >
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-panel hero-panel--primary">
-            <img src="/img/acessesories.png" alt="CustomDesigns printed accessories" />
+            <img
+              src={withBase('/img/acessesories.png')}
+              alt="CustomDesigns printed accessories"
+            />
           </div>
           <div className="hero-panel hero-panel--secondary">
-            <img src="/img/stand.png" alt="3D printed desk stand detail" />
+            <img src={withBase('/img/stand.png')} alt="3D printed desk stand detail" />
           </div>
           <div className="hero-panel hero-panel--floating">
             <p>Current focus</p>
