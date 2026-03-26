@@ -74,9 +74,12 @@ function ContactPage() {
           <a className="contact-link" href="mailto:mohandivit@gmail.com">
             mohandivit@gmail.com
           </a>
-          <a className="contact-link" href="mailto:gamingboi7654@gmail.com">
-            gamingboi7654@gmail.com
-          </a>
+          <div>
+            <span className="eyebrow">Tech support</span>
+            <a className="contact-link" href="mailto:gamingboi7654@gmail.com">
+              gamingboi7654@gmail.com
+            </a>
+          </div>
           <p className="page-copy">
             Prefer to browse first? The product catalog gives you a faster
             starting point for common build types.
